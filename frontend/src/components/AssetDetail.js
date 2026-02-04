@@ -108,7 +108,7 @@ export const AssetDetail = () => {
         data-testid="back-button"
         variant="ghost"
         onClick={() => navigate('/')}
-        className="mb-6"
+        className="mb-6 hover:bg-primary/10"
       >
         <ArrowLeft className="w-4 h-4 mr-2" />
         Back to Dashboard
@@ -117,10 +117,10 @@ export const AssetDetail = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Main Chart Area - 2/3 */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-card border border-border rounded-lg p-6">
+          <div className="bg-card/60 backdrop-blur-md border border-primary/20 rounded-lg p-6 shadow-xl shadow-primary/10">
             <div className="flex items-center gap-4 mb-6">
               {asset.image && (
-                <img src={asset.image} alt={asset.name} className="w-16 h-16 rounded-full" />
+                <img src={asset.image} alt={asset.name} className="w-16 h-16 rounded-full shadow-lg shadow-primary/30" />
               )}
               <div>
                 <h1 className="text-3xl font-black tracking-tight">{asset.name}</h1>
