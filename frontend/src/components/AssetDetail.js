@@ -213,30 +213,30 @@ export const AssetDetail = () => {
 
         {/* Stats Sidebar - 1/3 */}
         <div className="space-y-6">
-          <div className="bg-card border border-border rounded-lg p-6">
-            <h2 className="text-lg font-bold mb-4">Market Stats</h2>
+          <div className="bg-card/60 backdrop-blur-md border border-secondary/20 rounded-lg p-6 shadow-xl shadow-secondary/10">
+            <h2 className="text-lg font-bold mb-4 text-secondary">Market Stats</h2>
             <div className="space-y-4">
               <div>
                 <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Market Cap</p>
-                <p className="text-xl font-black font-mono tabular-nums">
+                <p className="text-xl font-black font-mono tabular-nums neon-text">
                   ${(asset.market_cap / 1e9).toFixed(2)}B
                 </p>
               </div>
               <div>
                 <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">24h Volume</p>
-                <p className="text-xl font-black font-mono tabular-nums">
+                <p className="text-xl font-black font-mono tabular-nums neon-text">
                   ${(asset.total_volume / 1e9).toFixed(2)}B
                 </p>
               </div>
               <div>
                 <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">24h High</p>
-                <p className="text-xl font-black font-mono tabular-nums">
+                <p className="text-xl font-black font-mono tabular-nums neon-text">
                   ${asset.high_24h?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
               <div>
                 <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">24h Low</p>
-                <p className="text-xl font-black font-mono tabular-nums">
+                <p className="text-xl font-black font-mono tabular-nums neon-text">
                   ${asset.low_24h?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
@@ -244,7 +244,7 @@ export const AssetDetail = () => {
           </div>
 
           {asset.description && (
-            <div className="bg-card border border-border rounded-lg p-6">
+            <div className="bg-card/60 backdrop-blur-md border border-border rounded-lg p-6 shadow-xl">
               <h2 className="text-lg font-bold mb-4">About</h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 {asset.description.split('. ')[0]}.
