@@ -45,21 +45,35 @@ class FavoriteCreate(BaseModel):
     symbol: str
     name: str
 
-# CoinGecko API helper
-async def fetch_coingecko(endpoint: str):
-    """Fetch data from CoinGecko API"""
+# CoinGecko API helper with retry logic
+async def fetch_coingecko(endpoint: str, retries: int = 3):
+    """Fetch data from CoinGecko API with retry logic"""
     url = f"{COINGECKO_BASE_URL}{endpoint}"
-    async with aiohttp.ClientSession() as session:
-        try:
-            async with session.get(url, timeout=aiohttp.ClientTimeout(total=10)) as response:
-                if response.status == 200:
-                    return await response.json()
-                else:
-                    raise HTTPException(status_code=response.status, detail="CoinGecko API error")
-        except asyncio.TimeoutError:
-            raise HTTPException(status_code=504, detail="CoinGecko API timeout")
-        except Exception as e:
-            raise HTTPException(status_code=500, detail=f"API error: {str(e)}")
+    
+    for attempt in range(retries):
+        async with aiohttp.ClientSession() as session:
+            try:
+                await asyncio.sleep(attempt * 1)  # Progressive delay
+                async with session.get(url, timeout=aiohttp.ClientTimeout(total=15)) as response:
+                    if response.status == 200:
+                        return await response.json()
+                    elif response.status == 429:
+                        # Rate limited, wait longer
+                        await asyncio.sleep(5)
+                        continue
+                    else:
+                        logger.warning(f"CoinGecko API returned status {response.status}")
+                        if attempt == retries - 1:
+                            raise HTTPException(status_code=response.status, detail="CoinGecko API error")
+            except asyncio.TimeoutError:
+                if attempt == retries - 1:
+                    raise HTTPException(status_code=504, detail="CoinGecko API timeout")
+            except Exception as e:
+                if attempt == retries - 1:
+                    logger.error(f"API error: {str(e)}")
+                    raise HTTPException(status_code=500, detail=f"API error: {str(e)}")
+    
+    raise HTTPException(status_code=500, detail="Failed to fetch data after retries")
 
 # Crypto endpoints
 @api_router.get("/crypto/markets")
