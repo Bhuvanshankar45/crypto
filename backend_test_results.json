@@ -1,0 +1,82 @@
+{
+  "summary": {
+    "total_tests": 12,
+    "passed_tests": 11,
+    "success_rate": "91.7%",
+    "timestamp": "2026-02-04T16:49:21.293045"
+  },
+  "detailed_results": [
+    {
+      "test": "Health Check",
+      "success": true,
+      "details": "Status: 200, Response: {'status': 'healthy', 'service': 'crypto-stock-tracker'}",
+      "timestamp": "2026-02-04T16:48:57.442933"
+    },
+    {
+      "test": "Crypto Markets API",
+      "success": true,
+      "details": "Status: 200, Got 10 cryptos, First: Bitcoin ($73063)",
+      "timestamp": "2026-02-04T16:48:58.586519"
+    },
+    {
+      "test": "Stock Markets API (Mocked)",
+      "success": true,
+      "details": "Status: 200, Got 6 stocks, First: Apple Inc. ($178.5)",
+      "timestamp": "2026-02-04T16:48:59.430387"
+    },
+    {
+      "test": "Crypto Detail API (bitcoin)",
+      "success": true,
+      "details": "Status: 200, Got details for Bitcoin",
+      "timestamp": "2026-02-04T16:49:00.324759"
+    },
+    {
+      "test": "Crypto Chart API (bitcoin, 7d)",
+      "success": true,
+      "details": "Status: 200, Got 169 price points",
+      "timestamp": "2026-02-04T16:49:01.996573"
+    },
+    {
+      "test": "Stock Chart API (Mocked) (AAPL, 7d)",
+      "success": true,
+      "details": "Status: 200, Got 168 price points",
+      "timestamp": "2026-02-04T16:49:02.880722"
+    },
+    {
+      "test": "Crypto Search API",
+      "success": false,
+      "details": "Status: 520",
+      "timestamp": "2026-02-04T16:49:17.129750"
+    },
+    {
+      "test": "Get Favorites",
+      "success": true,
+      "details": "GET Status: 200, Initial favorites count: 0",
+      "timestamp": "2026-02-04T16:49:18.032778"
+    },
+    {
+      "test": "Add Favorite",
+      "success": true,
+      "details": "POST Status: 200, Created favorite: Bitcoin",
+      "timestamp": "2026-02-04T16:49:18.890283"
+    },
+    {
+      "test": "Get Favorites After Add",
+      "success": true,
+      "details": "GET Status: 200, Count: 1",
+      "timestamp": "2026-02-04T16:49:19.758722"
+    },
+    {
+      "test": "Delete Favorite",
+      "success": true,
+      "details": "DELETE Status: 200",
+      "timestamp": "2026-02-04T16:49:20.635599"
+    },
+    {
+      "test": "Get Favorites After Delete",
+      "success": true,
+      "details": "GET Status: 200, Final count: 0",
+      "timestamp": "2026-02-04T16:49:21.292219"
+    }
+  ]
+}
