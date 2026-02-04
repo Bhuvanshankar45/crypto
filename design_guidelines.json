@@ -1,0 +1,132 @@
+{
+  "typography": {
+    "fonts": {
+      "headings": {
+        "family": "Chivo, sans-serif",
+        "weights": ["700", "900"],
+        "usage": "Main page titles, section headers, asset names"
+      },
+      "body": {
+        "family": "Inter, sans-serif",
+        "weights": ["400", "500"],
+        "usage": "General text, descriptions, labels"
+      },
+      "mono": {
+        "family": "JetBrains Mono, monospace",
+        "weights": ["400", "500"],
+        "usage": "Prices, percentages, tickers (BTC, AAPL), chart axes"
+      }
+    },
+    "rules": {
+      "headings": "Tight tracking (tracking-tight). Use font-black for hero text.",
+      "numbers": "Always use tabular-nums class for prices to prevent jitter.",
+      "labels": "Uppercase, small text (text-xs), wide tracking (tracking-wider), muted colors."
+    }
+  },
+  "colors": {
+    "theme_strategy": "Dual Theme (Stock Light / Crypto Dark)",
+    "light": {
+      "background": "#F5F7FA",
+      "card": "#FFFFFF",
+      "text_primary": "#202124",
+      "text_secondary": "#5F6368",
+      "primary": "#1A73E8",
+      "border": "#E2E8F0"
+    },
+    "dark": {
+      "background": "#0A0A0A",
+      "card": "#121212",
+      "text_primary": "#E5E7EB",
+      "text_secondary": "#9CA3AF",
+      "primary": "#3B82F6",
+      "border": "#27272A"
+    },
+    "semantic": {
+      "success": "#10B981",
+      "danger": "#EF4444",
+      "warning": "#F59E0B",
+      "info": "#3B82F6"
+    },
+    "gradients": {
+      "crypto_glow": "linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%)",
+      "stock_clean": "none"
+    }
+  },
+  "layout": {
+    "grid_system": "Bento Grid Mode B (High Density)",
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "spacing": {
+      "section_gap": "gap-8",
+      "card_padding": "p-6",
+      "internal_gap": "gap-4"
+    },
+    "rules": [
+      "Use grid-cols-1 md:grid-cols-3 lg:grid-cols-4 for the main dashboard.",
+      "Asset cards should be uniform height.",
+      "Detail pages should use a 2/3 + 1/3 split (Chart vs Stats)."
+    ]
+  },
+  "components": {
+    "cards": {
+      "style": "Flat, 1px border. No heavy shadows in Light mode. Subtle glow in Dark mode.",
+      "interaction": "Hover: border-primary/50 transition-colors duration-200."
+    },
+    "buttons": {
+      "primary": "bg-primary text-white hover:bg-primary/90 rounded-md font-medium px-4 py-2",
+      "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/80 rounded-md font-medium px-4 py-2",
+      "ghost": "hover:bg-accent hover:text-accent-foreground rounded-md px-4 py-2"
+    },
+    "charts": {
+      "library": "Shadcn Charts (Recharts wrapper)",
+      "style": "Minimalist. Hide grid lines or make them very subtle. Use gradients for area charts.",
+      "colors": {
+        "up": "#10B981",
+        "down": "#EF4444"
+      }
+    },
+    "inputs": {
+      "style": "Shadcn Input. Rounded-md. Focus ring-2 ring-primary/20."
+    }
+  },
+  "assets": {
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1762279389020-eeeb69c25813?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "category": "background",
+        "description": "Abstract glowing lines for dark mode hero or card backgrounds"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1647067517631-aa36cda58a17?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "category": "texture",
+        "description": "Computer screen numbers for data texture overlays"
+      }
+    ],
+    "icons": "Lucide React (default). Use simple, thin strokes."
+  },
+  "universal_guidelines": {
+    "anti_patterns": [
+      "No gradients on text unless it's a very large heading.",
+      "No 'Inter' for main headings (Use Chivo).",
+      "No center-aligned dashboards. Use left-align for data.",
+      "No generic 'Lorem Ipsum'. Use real financial data or realistic placeholders."
+    ],
+    "motion": {
+      "hover": "transition-all duration-200 ease-out",
+      "page_load": "animate-in fade-in slide-in-from-bottom-4 duration-500",
+      "micro": "Active states should have immediate feedback."
+    },
+    "accessibility": {
+      "contrast": "Ensure text contrast is at least 4.5:1.",
+      "focus": "Visible focus rings on all interactive elements.",
+      "testing": "All interactive elements must have data-testid attributes."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Implement the 'Theme Toggle' immediately. It is a core requirement.",
+    "Use the 'CoinGecko API' for crypto data. Mock stock data if a free API is unavailable, or use a free tier like Finnhub if possible, but prioritize the Crypto flow first as per instructions.",
+    "Ensure the 'Search' functionality filters the asset list in real-time.",
+    "The 'Favorites' feature should persist to local storage for the MVP.",
+    "Use 'Shadcn' components for all UI primitives (Cards, Buttons, Inputs).",
+    "Follow the 'Bento Grid' layout for the dashboard."
+  ]
+}
